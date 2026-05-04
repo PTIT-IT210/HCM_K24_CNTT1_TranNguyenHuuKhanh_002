@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Cập nhật khách hàng</title>
+    <style>.error{color:red;}</style>
+</head>
+<style>
+    form {
+        max-width: 400px;
+        margin: 0 auto;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    input, select {
+        display: block;
+        width: 100%;
+        margin-bottom: 10px;
+        padding: 8px;
+        box-sizing: border-box;
+    }
+
+    button {
+        padding: 10px 20px;
+        cursor: pointer;
+    }
+</style>
+<body>
+
+<h2>Cập nhật khách hàng</h2>
+
+<form th:action="@{/customers/edit}" th:object="${customer}" method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    Họ tên:
+    <input th:field="*{fullName}">
+    <span class="error" th:errors="*{fullName}"></span>
+    <br>
+
+    SĐT:
+    <input th:field="*{phone}">
+    <span class="error" th:errors="*{phone}"></span>
+    <br>
+
+    Email:
+    <input th:field="*{email}">
+    <span class="error" th:errors="*{email}"></span>
+    <br>
+
+    Địa chỉ:
+    <input th:field="*{address}">
+    <span class="error" th:errors="*{address}"></span>
+    <br>
+
+    Loại KH:
+    <select th:field="*{customerType}">
+        <option value="">--Chọn--</option>
+        <option value="Thường">Thường</option>
+        <option value="Bạc">Bạc</option>
+        <option value="Vàng">Vàng</option>
+        <option value="Bạch kim">Bạch kim</option>
+    </select>
+    <span class="error" th:errors="*{customerType}"></span>
+    <br>
+
+    Điểm:
+    <input type="number" th:field="*{loyaltyPoints}">
+    <span class="error" th:errors="*{loyaltyPoints}"></span>
+    <br>
+
+    <button type="submit">Cập nhật</button>
+</form>
+
+</body>
+</html>

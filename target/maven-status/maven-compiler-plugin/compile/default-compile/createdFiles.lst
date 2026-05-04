@@ -1,0 +1,6 @@
+com\CustomerManagement\kt\config\AppInit.class
+com\CustomerManagement\kt\Service\CustomerService.class
+com\CustomerManagement\kt\Repository\CustomerRepository.class
+com\CustomerManagement\kt\config\AppConfig.class
+com\CustomerManagement\kt\Controller\CustomerController.class
+com\CustomerManagement\kt\model\Customer.class
